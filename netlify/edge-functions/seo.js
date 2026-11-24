@@ -17,6 +17,7 @@ export const config = {
     "/kiraye", "/kiraye.html",
     "/blog", "/blog.html",
     "/blog/*",
+    "/satis/*", "/kiraye/*",
   ],
 };
 
@@ -126,7 +127,7 @@ function productCards(list) {
   return list.map((p) => {
     const img = String(p.sekiller || "").split(",")[0].trim() || "images/logo.jpeg";
     return (
-      '<a class="card" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
+      '<a class="card" href="' + (p.slug ? "/" + p.kateqoriya + "/" + encodeURIComponent(p.slug) : "product.html?id=" + encodeURIComponent(p.id)) + '">' +
       '<div class="im"><img src="' + esc(img) + '" alt="' + esc(p.ad) + '" loading="lazy"><span class="tag">' + esc(p.alt_kateqoriya || "Digər") + "</span></div>" +
       '<div class="in"><h3>' + esc(p.ad) + '</h3><div class="pr">' + esc(p.qiymet) + ' AZN</div><div class="cd">' + esc(p.veziyyet || "") + "</div></div></a>"
     );
@@ -155,7 +156,15 @@ export default async (request, context) => {
   if (slugMatch) {
     try { slug = decodeURIComponent(slugMatch[1]); } catch (e) { slug = slugMatch[1]; }
   }
-  const response = slugMatch ? await context.rewrite("/blog-post.html") : await context.next();
+  const prodMatch = path.match(/^\/(satis|kiraye)\/([^\/]+)$/);
+  const prodCat = prodMatch ? prodMatch[1] : "";
+  let prodSlug = "";
+  if (prodMatch) {
+    try { prodSlug = decodeURIComponent(prodMatch[2]); } catch (e) { prodSlug = prodMatch[2]; }
+  }
+  const response = slugMatch ? await context.rewrite("/blog-post.html")
+    : prodMatch ? await context.rewrite("/product.html")
+    : await context.next();
   const type = response.headers.get("content-type") || "";
   if (response.status !== 200 || !type.includes("text/html")) return response;
  
@@ -192,15 +201,16 @@ export default async (request, context) => {
           () => '<div id="postContent">' + blogBody(b) + "</div>"
         );
       }
-    } else if (path === "/product" && id) {
-      const d = await sb("products?id=eq." + encodeURIComponent(id));
+      } else if ((path === "/product" && id) || prodSlug) {
+      const d = await sb(prodSlug ? "products?kateqoriya=eq." + prodCat + "&slug=eq." + encodeURIComponent(prodSlug) : "products?id=eq." + encodeURIComponent(id));
       if (d && !d.length) {
         status = 404;
       } else if (d && d[0]) {
         const p = d[0];
+        if (!prodSlug && p.slug) return Response.redirect(SITE + "/" + p.kateqoriya + "/" + encodeURIComponent(p.slug), 301);
         const isRent = p.kateqoriya === "kiraye";
         const label = isRent ? "Kirayə" : "Satılıq";
-        const canon = SITE + "/product.html?id=" + encodeURIComponent(p.id);
+        const canon = p.slug ? SITE + "/" + p.kateqoriya + "/" + encodeURIComponent(p.slug) : SITE + "/product.html?id=" + encodeURIComponent(p.id);
         const first = String(p.sekiller || "").split(",")[0];
         const title = p.ad + " – " + label + " | CampTrade";
         const desc = cut(p.ad + " – " + label.toLowerCase() + ", " + p.qiymet + " AZN. " + stripTags(p.melumat), 155);
@@ -251,7 +261,7 @@ export default async (request, context) => {
     status = 200;
   }
 
-  if (slug && !html.includes("<base ")) html = html.replace(/<head>/i, '<head><base href="/">');
+  if ((slug || prodSlug) && !html.includes("<base ")) html = html.replace(/<head>/i, '<head><base href="/">');
  
   const headers = new Headers(response.headers);
   headers.delete("content-length");

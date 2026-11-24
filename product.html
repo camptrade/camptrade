@@ -77,8 +77,10 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function api(q){return fetch(SUPABASE_URL+'/rest/v1/products?'+q,{headers:H}).then(function(r){return r.json()})}
 
 var id=new URLSearchParams(location.search).get('id');
-if(!id){root.innerHTML='<div class="state">Məhsul tapılmadı</div>'}
-else api('id=eq.'+encodeURIComponent(id)).then(function(d){
+var pm=location.pathname.match(/^\/(satis|kiraye)\/([^\/]+)\/?$/), pcat='', pslug='';
+if(pm){pcat=pm[1];try{pslug=decodeURIComponent(pm[2])}catch(e){pslug=pm[2]}}
+if(!id&&!pslug){root.innerHTML='<div class="state">Məhsul tapılmadı</div>'}
+else api(pslug?'kateqoriya=eq.'+pcat+'&slug=eq.'+encodeURIComponent(pslug):'id=eq.'+encodeURIComponent(id)).then(function(d){
   if(!d||!d[0]){root.innerHTML='<div class="state">😕 Məhsul tapılmadı və ya satılıb.<br><br><a href="satis.html">← Məhsullara qayıt</a></div>';return}
   show(d[0]);
 }).catch(function(){root.innerHTML='<div class="state">❌ Xəta baş verdi</div>'});
@@ -114,7 +116,7 @@ function show(p){
     if(!r||!r.length||!Array.isArray(r))return;
     document.getElementById('rel').innerHTML='<h2>Digər məhsullar</h2><div class="rg">'+r.map(function(x){
       var im=(x.sekiller||'').split(',')[0].trim()||'images/logo.jpeg';
-      return '<a href="product.html?id='+encodeURIComponent(x.id)+'"><img src="'+esc(im)+'" onerror="this.src=\'images/logo.jpeg\'"><div>'+esc(x.ad)+'<b>'+esc(x.qiymet)+' AZN</b></div></a>'}).join('')+'</div>';
+      return '<a href="'+(x.slug?'/'+x.kateqoriya+'/'+encodeURIComponent(x.slug):'product.html?id='+encodeURIComponent(x.id))+'"><img src="'+esc(im)+'" onerror="this.src=\'images/logo.jpeg\'"><div>'+esc(x.ad)+'<b>'+esc(x.qiymet)+' AZN</b></div></a>'}).join('')+'</div>';
   });
 }
 function set(i){cur=i;document.getElementById('big').src=imgs[i];

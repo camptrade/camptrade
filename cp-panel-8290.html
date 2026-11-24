@@ -1011,6 +1011,18 @@
 
     // ============ ADD PRODUCT ============
 
+    async function uniqueProductSlug(name, category) {
+    var base = makeSlug(name) || 'mehsul', s = base, n = 2;
+    while (true) {
+        var r = await fetch(SUPABASE_URL + '/rest/v1/products?select=id&kateqoriya=eq.' + category + '&slug=eq.' + encodeURIComponent(s), {
+            headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + AUTH_TOKEN }
+        });
+        var d = await r.json();
+        if (!d.length) return s;
+        s = base + '-' + n++;
+        }
+    }
+
     async function addProduct() {
         var name = document.getElementById('productName').value.trim();
         var price = document.getElementById('productPrice').value;
@@ -1039,6 +1051,7 @@
                 if (url) imageUrls.push(url);
             }
 
+            var slug = await uniqueProductSlug(name, category);
             var res = await fetch(SUPABASE_URL + '/rest/v1/products', {
                 method: 'POST',
                 headers: {
@@ -1052,6 +1065,7 @@
                     qiymet: parseFloat(price),
                     kateqoriya: category,
                     veziyyet: category === 'satis' ? condition : 'Kirayə',
+                    slug: slug,
                     melumat: desc,
                     whatsapp: whatsapp,
                     sekiller: imageUrls.join(','),

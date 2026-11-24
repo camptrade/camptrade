@@ -34,10 +34,10 @@ async function ids(table, cols) {
 }
 
 export default async () => {
-  const [prods, blogs] = await Promise.all([ids("products"), ids("blogs", "id,slug")]);
+  const [prods, blogs] = await Promise.all([ids("products", "id,slug,kateqoriya"), ids("blogs", "id,slug")]);
 
   const urls = ["/", "/satis", "/kiraye", "/blog", "/sat", "/elaqe"].map((p) => SITE + p);
-  prods.list.forEach((x) => urls.push(SITE + "/product.html?id=" + encodeURIComponent(x.id)));
+  prods.list.forEach((x) => urls.push(x.slug ? SITE + "/" + x.kateqoriya + "/" + encodeURIComponent(x.slug) : SITE + "/product.html?id=" + encodeURIComponent(x.id)));
   blogs.list.forEach((x) => urls.push(x.slug ? SITE + "/blog/" + encodeURIComponent(x.slug) : SITE + "/blog-post.html?id=" + encodeURIComponent(x.id)));
 
   const body =

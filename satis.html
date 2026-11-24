@@ -152,7 +152,7 @@ function render(){
   if(!show.length){g.innerHTML='<div class="msg">📭 Bu kateqoriyada məhsul yoxdur</div>'}
   else g.innerHTML=show.map(function(p){
     var img=(p.sekiller||'').split(',')[0].trim()||'images/logo.jpeg';
-    return '<a class="card" href="product.html?id='+encodeURIComponent(p.id)+'">'+
+    return '<a class="card" href="'+(p.slug?'/'+CAT+'/'+encodeURIComponent(p.slug):'product.html?id='+encodeURIComponent(p.id))+'">'+
       '<div class="im"><img src="'+esc(img)+'" alt="'+esc(p.ad)+'" loading="lazy" onerror="this.src=\'images/logo.jpeg\'"><span class="tag">'+esc(subOf(p))+'</span></div>'+
       '<div class="in"><h3>'+esc(p.ad)+'</h3><div class="pr">'+esc(p.qiymet)+' AZN</div>'+
       '<div class="cd">'+esc(p.veziyyet||'')+'</div></div></a>';
