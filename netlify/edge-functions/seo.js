@@ -5,7 +5,7 @@
 // Səhifələrin özündəki JavaScript əvvəlki kimi işləyir və məzmunu yenidən çəkir.
 
 const SB = "https://iupwahtmnybxrowbkcfs.supabase.co";
-const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml1cHdhaHRtbnlieHJvd2JrY2ZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAzMTU3MDksImV4cCI6MjA5NTg5MTcwOX0.QG1fL54mB8-mMKhb3Amc7W7yhTAfo3mCP5UubdVqw4E";
+const KEY = "sb_publishable_YS0VhU0Pk-nACk29qAxcwA__D872Hzi";
 const SITE = "https://camptrade.az";
 const MONTHS = ["Yanvar","Fevral","Mart","Aprel","May","İyun","İyul","Avqust","Sentyabr","Oktyabr","Noyabr","Dekabr"];
 
