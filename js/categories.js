@@ -4,13 +4,14 @@
    =================================================== */
 
 var CATEGORIES = {
-  "Camp ləvazimatları": [
+  "Kamp ləvazimatları": [
     "Fənər",
     "Yataq kisəsi",
     "Mat",
     "Masa və oturacaqlar",
     "Çadır",
-    "Aksesuar"
+    "Aksesuar",
+    "Kamp bıçağı"
   ],
   "Hiking ləvazimatları": [
     "Ayaqqabı",
