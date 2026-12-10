@@ -58,7 +58,7 @@
   <div class="lang-switcher"><button class="lang-btn active">🇦🇿</button><button class="lang-btn">🇬🇧</button><button class="lang-btn">🇷🇺</button></div>
 </header>
 
-<div class="page-hero"><h1 id="pageTitle">⛺ Kirayə Məhsullar</h1><p id="pageSub">Çadır, kamp avadanlıqları kirayəsi</p></div>
+<div class="page-hero"><h1 id="pageTitle">⛺ Kamp Avadanlıqları Kirayəsi</h1><p id="pageSub">Çadır, kamp avadanlıqları kirayəsi</p></div>
 
 <div class="toolbar">
   <input class="search" id="q" placeholder="🔍 Məhsul axtar...">
@@ -85,7 +85,7 @@ var SUPABASE_URL="https://iupwahtmnybxrowbkcfs.supabase.co";
 var SUPABASE_KEY="sb_publishable_YS0VhU0Pk-nACk29qAxcwA__D872Hzi";
 
 /* kiraye.html üçün YALNIZ bu sətri dəyişirik */
-var CAT='kiraye', TITLE='⛺ Kirayə Məhsullar', SUBTITLE='Çadır, kamp avadanlıqları kirayəsi';
+var CAT='kiraye', TITLE='⛺ Kamp Avadanlıqları Kirayəsi', SUBTITLE='Çadır, kamp avadanlıqları kirayəsi';
 
 var PER=12, all=[], group='all', sub='all', page=1;
 
@@ -154,7 +154,7 @@ function render(){
     var img=(p.sekiller||'').split(',')[0].trim()||'images/logo.jpeg';
     return '<a class="card" href="'+(p.slug?'/'+CAT+'/'+encodeURIComponent(p.slug):'product.html?id='+encodeURIComponent(p.id))+'">'+
       '<div class="im"><img src="'+esc(img)+'" alt="'+esc(p.ad)+'" loading="lazy" onerror="this.src=\'images/logo.jpeg\'"><span class="tag">'+esc(subOf(p))+'</span></div>'+
-      '<div class="in"><h3>'+esc(p.ad)+'</h3><div class="pr">'+esc(p.qiymet)+' AZN</div>'+
+      '<div class="in"><h3>'+esc(p.ad)+'</h3><div class="pr">'+esc(p.qiymet)+' AZN <small style="font-size:13px;color:#888;font-weight:600">/ gün</small></div>'+
       '<div class="cd">'+esc(p.veziyyet||'')+'</div></div></a>';
   }).join('');
   document.getElementById('pager').innerHTML=pager(total);

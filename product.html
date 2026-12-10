@@ -103,7 +103,7 @@ function show(p){
     '<div class="info"><h1>'+esc(p.ad)+'</h1>'+
       '<div class="badges"><span class="b">'+(isRent?'Kirayə':'Satılıq')+' / '+esc(sub)+'</span>'+
       (p.veziyyet&&!isRent?'<span class="b o">'+esc(p.veziyyet)+'</span>':'')+'<span class="b g">✔ Mövcuddur</span><span class="b v" id="viewsBadge">👁 '+(p.views||0)+' baxış</span></div>'+
-      '<div class="price"><small>'+(isRent?'Kirayə qiyməti':'Qiymət')+'</small><b>'+esc(p.qiymet)+' ₼</b></div>'+
+      '<div class="price"><small>'+(isRent?'Kirayə qiyməti':'Qiymət')+'</small><b>'+esc(p.qiymet)+' ₼ / gün</b></div>'+
       '<div class="desc-t">📋 Məhsul haqqında</div><div class="desc">'+esc(p.melumat)+'</div>'+
       '<div class="acts"><a class="btn2 wa" target="_blank" href="https://wa.me/'+num+'?text='+msg+'">💬 WhatsApp</a>'+
       '<a class="btn2" href="tel:+'+num+'">📞 Zəng et</a></div>'+

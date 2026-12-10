@@ -74,7 +74,7 @@ function setHead(html, title, desc, url, image, ogType, ld) {
     '<meta property="og:url" content="' + esc(url) + '">',
     '<meta property="og:image" content="' + esc(image) + '">',
     '<meta name="twitter:card" content="summary_large_image">',
-    ld ? jsonLd(ld) : "",
+    ld ? (Array.isArray(ld) ? ld.map(jsonLd).join("\n") : jsonLd(ld)) : "",
   ].join("\n");
 
   return html
@@ -116,7 +116,7 @@ function productBody(p) {
     '<div class="info"><h1>' + esc(p.ad) + "</h1>" +
     '<div class="badges"><span class="b">' + (isRent ? "Kirayə" : "Satılıq") + " / " + esc(sub) + "</span>" +
     (p.veziyyet && !isRent ? '<span class="b o">' + esc(p.veziyyet) + "</span>" : "") + '<span class="b g">✔ Mövcuddur</span></div>' +
-    '<div class="price"><small>' + (isRent ? "Kirayə qiyməti" : "Qiymət") + "</small><b>" + esc(p.qiymet) + " ₼</b></div>" +
+        '<div class="price"><small>' + (isRent ? "Gündəlik kirayə qiyməti" : "Qiymət") + "</small><b>" + esc(p.qiymet) + " ₼" + (isRent ? " / gün" : "") + "</b></div>" +
     '<div class="desc-t">📋 Məhsul haqqında</div><div class="desc">' + esc(p.melumat) + "</div>" +
     '<div class="acts"><a class="btn2 wa" target="_blank" href="https://wa.me/' + num + '">💬 WhatsApp</a>' +
     '<a class="btn2" href="tel:+' + num + '">📞 Zəng et</a></div></div></div>'
@@ -129,7 +129,7 @@ function productCards(list) {
     return (
       '<a class="card" href="' + (p.slug ? "/" + p.kateqoriya + "/" + encodeURIComponent(p.slug) : "product.html?id=" + encodeURIComponent(p.id)) + '">' +
       '<div class="im"><img src="' + esc(img) + '" alt="' + esc(p.ad) + '" loading="lazy"><span class="tag">' + esc(p.alt_kateqoriya || "Digər") + "</span></div>" +
-      '<div class="in"><h3>' + esc(p.ad) + '</h3><div class="pr">' + esc(p.qiymet) + ' AZN</div><div class="cd">' + esc(p.veziyyet || "") + "</div></div></a>"
+      '<div class="in"><h3>' + esc(p.ad) + '</h3><div class="pr">' + esc(p.qiymet) + ' AZN' + (p.kateqoriya === "kiraye" ? ' <small style="font-size:13px;color:#888;font-weight:600">/ gün</small>' : "") + '</div><div class="cd">' + esc(p.veziyyet || "") + "</div></div></a>"
     );
   }).join("");
 }
@@ -212,28 +212,51 @@ export default async (request, context) => {
         const label = isRent ? "Kirayə" : "Satılıq";
         const canon = p.slug ? SITE + "/" + p.kateqoriya + "/" + encodeURIComponent(p.slug) : SITE + "/product.html?id=" + encodeURIComponent(p.id);
         const first = String(p.sekiller || "").split(",")[0];
-        const title = p.ad + " – " + label + " | CampTrade";
-        const desc = cut(p.ad + " – " + label.toLowerCase() + ", " + p.qiymet + " AZN. " + stripTags(p.melumat), 155);
+        const priceTxt = p.qiymet + (isRent ? " AZN/gün" : " AZN");
+        const title = isRent ? p.ad + " – Kirayə, " + priceTxt + " | CampTrade" : p.ad + " – " + label + " | CampTrade";
+        const desc = cut(p.ad + " – " + label.toLowerCase() + ", " + priceTxt + ". " + stripTags(p.melumat), 155);
         const price = String(p.qiymet || "").replace(/[^\d.,]/g, "").replace(",", ".");
         const imgs = String(p.sekiller || "").split(",").map((s) => absUrl(s)).filter(Boolean);
         const ld = {
           "@context": "https://schema.org",
           "@type": "Product",
           name: p.ad,
-          description: stripTags(p.melumat) || p.ad,
+          description: (isRent ? "Gündəlik kirayə: " + priceTxt + ". " : "") + (stripTags(p.melumat) || p.ad),
           image: imgs.length ? imgs : [absUrl("")],
           category: p.alt_kateqoriya || undefined,
+          sku: String(p.id),
         };
         if (price) {
           ld.offers = {
             "@type": "Offer",
             url: canon,
-            price: price,
             priceCurrency: "AZN",
+            priceValidUntil: new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10),
             availability: "https://schema.org/InStock",
           };
+          if (isRent) {
+            ld.offers.priceSpecification = {
+              "@type": "UnitPriceSpecification",
+              price: price,
+              priceCurrency: "AZN",
+              unitCode: "DAY",
+              unitText: "gün",
+            };
+          } else {
+            ld.offers.price = price;
+            ld.offers.itemCondition = "https://schema.org/" + (p.veziyyet === "Yeni" ? "NewCondition" : "UsedCondition");
+          }
         }
-        html = setHead(html, title, desc, canon, absUrl(first), "product", ld);
+        const crumbs = {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Ana Səhifə", item: SITE + "/" },
+            { "@type": "ListItem", position: 2, name: label, item: SITE + "/" + p.kateqoriya },
+            { "@type": "ListItem", position: 3, name: p.ad, item: canon },
+          ],
+        };
+        html = setHead(html, title, desc, canon, absUrl(first), "product", [ld, crumbs]);
         html = html.replace(
           /<div class="wrap" id="root">\s*<div class="state">[^<]*<\/div>\s*<\/div>/,
           () => '<div class="wrap" id="root">' + productBody(p) + "</div>"
