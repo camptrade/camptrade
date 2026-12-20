@@ -161,8 +161,109 @@ html{scroll-behavior:smooth}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hx-in{opacity:1;transform:none;animation:none}.hx-photo,.hx-scroll::after{animation:none}}
 
+/* ===== CX: GALLERY + SHOP + STEPS ===== */
+@keyframes cxScroll{to{transform:translateX(-50%)}}
+@keyframes cxRise{from{opacity:0;transform:translateY(36px)}}
 
-    </style>
+/* Gallery */
+.cx-gallery{padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px);background:linear-gradient(180deg,#f5f5f5 0%,#e9efe3 100%);overflow:hidden}
+.cx-marquee{padding:6px 0 28px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cx-track{display:flex;align-items:flex-start;width:max-content;animation:cxScroll 70s linear infinite}
+.cx-marquee:hover .cx-track{animation-play-state:paused}
+.cx-card{position:relative;flex:none;width:clamp(260px,38vw,520px);aspect-ratio:4/3;margin:0 18px 0 0;border-radius:22px;overflow:hidden;background:#12301a;box-shadow:0 24px 44px -26px rgba(18,48,26,.6)}
+.cx-card:nth-child(even){margin-top:34px}
+.cx-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cx-card:hover img{transform:scale(1.06)}
+.cx-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 24px 22px;background:linear-gradient(0deg,rgba(6,18,6,.82),rgba(6,18,6,0));color:#fff}
+.cx-card strong{display:block;font:800 clamp(20px,2.4vw,32px)/1.05 'Roboto Condensed','Segoe UI',sans-serif;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.cx-card strong span{display:block;background:linear-gradient(90deg,#ffe2a0,#f5a623);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+
+/* Shop section */
+.shop{max-width:none;padding:clamp(56px,7vw,96px) max(20px,calc((100vw - 1200px)/2)) clamp(96px,11vw,144px);background:linear-gradient(180deg,#e9efe3 0%,#d6e3cc 100%)}
+.shop h2,.how-it-works h2{font:800 clamp(30px,5vw,56px)/1 'Roboto Condensed','Segoe UI',sans-serif;letter-spacing:-.01em;color:#12301a;margin-bottom:10px}
+.shop > p{font-size:clamp(15px,1.4vw,18px);color:#4d5f47;margin-bottom:38px}
+
+/* Category tiles (photo cards) */
+.tiles{gap:clamp(12px,1.6vw,22px);margin-bottom:clamp(56px,7vw,96px)}
+.tiles .tile{aspect-ratio:3/4;min-height:0;padding:22px;border-radius:22px;isolation:isolate;background:#12301a;box-shadow:0 22px 40px -26px rgba(18,48,26,.7);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.tiles .tile::before,.tiles .tile::after{content:"";position:absolute;inset:0}
+.tiles .tile::before{z-index:-2;background:var(--img) center/cover no-repeat;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.tiles .tile::after{z-index:-1;background:linear-gradient(0deg,rgba(6,18,6,.86) 0%,rgba(6,18,6,.2) 55%,rgba(6,18,6,.05) 100%)}
+.tiles .tile:nth-child(1){--img:url('images/categories/camp_levazimatlari.jpeg')}
+.tiles .tile:nth-child(2){--img:url('images/categories/hiking_levazimatlari.jpeg')}
+.tiles .tile:nth-child(3){--img:url('images/categories/geyim.jpeg')}
+.tiles .tile:nth-child(4){--img:url('images/categories/kiraye_mehsullari.jpeg')}
+.tiles .tile:hover{transform:translateY(-8px);box-shadow:0 34px 50px -26px rgba(18,48,26,.85)}
+.tiles .tile:hover::before{transform:scale(1.08)}
+.tiles .tile i{top:16px;left:16px;right:auto;width:48px;height:48px;display:grid;place-items:center;font-size:23px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tiles .tile b{font:800 clamp(21px,2.4vw,32px)/1.05 'Roboto Condensed','Segoe UI',sans-serif;margin-bottom:12px}
+.tiles .tile .cnt{align-self:flex-start;padding:6px 14px;border-radius:999px;background:#f5a623;color:#1a3a0a;font-size:13px;font-weight:700;opacity:1;transition:background .3s,transform .3s}
+.tiles .tile:hover .cnt{background:#fff;transform:translateX(4px)}
+
+/* Product cards */
+.fresh-row{gap:22px;padding:12px 8px 36px;scrollbar-color:#2d5a1b rgba(45,90,27,.15)}
+.fresh-card{width:clamp(168px,22vw,262px);border-radius:18px;box-shadow:0 2px 6px rgba(18,48,26,.06),0 20px 36px -24px rgba(18,48,26,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.fresh-card:hover{transform:translateY(-8px);box-shadow:0 2px 6px rgba(18,48,26,.08),0 34px 46px -24px rgba(18,48,26,.6)}
+.fresh-card .fim{height:auto;aspect-ratio:1/1;overflow:hidden}
+.fresh-card .fim img{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.fresh-card:hover .fim img{transform:scale(1.08)}
+.fresh-card .ftag{top:12px;left:12px;padding:5px 12px;background:rgba(18,48,26,.8);color:#ffe2a0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fresh-card .fin{position:relative;padding:16px 18px 18px}
+.fresh-card .fin h4{color:#12301a}
+.fresh-card .fin b{font:800 clamp(19px,2vw,24px) 'Roboto Condensed','Segoe UI',sans-serif;color:#2d5a1b}
+.fresh-card .fin::after{content:"→";position:absolute;right:16px;bottom:16px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#f5a623;color:#1a3a0a;font-weight:700;opacity:0;transform:translateX(-8px) scale(.9);transition:opacity .35s,transform .35s}
+.fresh-card:hover .fin::after{opacity:1;transform:none}
+.fr-btn{width:48px;height:48px;color:#12301a;box-shadow:0 10px 24px -8px rgba(18,48,26,.5);transition:transform .3s,background .3s}
+.fr-btn:hover{background:#f5a623;transform:translateY(-50%) scale(1.08)}
+.fr-btn.l{left:-16px}
+.fr-btn.r{right:-16px}
+.more-btn{margin-top:14px;padding:15px 36px;border-radius:999px;background:#12301a;box-shadow:0 14px 28px -12px rgba(18,48,26,.7);transition:transform .3s,background .3s,color .3s}
+.more-btn:hover{background:#f5a623;color:#12301a;transform:translateY(-3px)}
+.blog-link{width:fit-content;margin:28px auto 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .4s,color .3s}
+.blog-link:hover{background-size:100% 2px}
+.tile:focus-visible,.fresh-card:focus-visible,.more-btn:focus-visible{outline:3px solid #f5a623;outline-offset:4px}
+
+/* How it works (dark forest + ridge divider) */
+.how-it-works{position:relative;padding:clamp(56px,7vw,96px) 20px clamp(64px,8vw,104px);background:linear-gradient(180deg,#12301a 0%,#12301a 65%,#1a3a0a 100%)}
+.how-it-works::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(48px,7vw,96px);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%2312301a' d='M0 100V62l160-34 130 26 210-48 170 44 170-36 190 40 150-30 260 40V100z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.how-it-works h2{color:#fff;margin-bottom:clamp(36px,5vw,64px)}
+.steps{position:relative;gap:24px;max-width:1000px}
+.steps::before{content:"";position:absolute;top:32px;left:12.5%;right:12.5%;border-top:2px dashed rgba(245,166,35,.5)}
+.step{position:relative;padding:0 8px}
+.step-num{width:64px;height:64px;font:800 28px 'Roboto Condensed','Segoe UI',sans-serif;color:#1a3a0a;box-shadow:0 0 0 9px #12301a;margin-bottom:20px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.step:hover .step-num{transform:scale(1.1)}
+.step h3{font:800 24px 'Roboto Condensed','Segoe UI',sans-serif;color:#fff;margin-bottom:8px}
+.step p{color:rgba(255,255,255,.72);font-size:15px}
+
+/* Entrance: reuses your existing .hx-on observer, no new JS */
+.hx-js .hx-rv{opacity:1;transform:none;transition:none}
+.hx-js .shop:not(.hx-on) .tile,.hx-js .how-it-works:not(.hx-on) .step{opacity:0}
+.hx-js .shop.hx-on .tile,.hx-js .how-it-works.hx-on .step{animation:cxRise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.hx-js .hx-on .tile:nth-child(2),.hx-js .hx-on .step:nth-child(2){animation-delay:.12s}
+.hx-js .hx-on .tile:nth-child(3),.hx-js .hx-on .step:nth-child(3){animation-delay:.24s}
+.hx-js .hx-on .tile:nth-child(4),.hx-js .hx-on .step:nth-child(4){animation-delay:.36s}
+
+@media(max-width:960px){.steps::before{display:none}}
+@media(max-width:768px){
+ .tiles .tile{padding:16px;border-radius:18px}
+ .tiles .tile i{width:40px;height:40px;font-size:19px;top:12px;left:12px}
+ .cx-card{border-radius:18px}
+ .cx-card:nth-child(even){margin-top:22px}
+ .fresh-card .fin::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .cx-track{animation:none}
+ .cx-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+ .cx-card[aria-hidden]{display:none}
+}
+
+/* ===== CX: category posters (art already contains the title) ===== */
+.tiles .tile::after{background:linear-gradient(0deg,rgba(6,18,6,.35) 0%,rgba(6,18,6,0) 30%)}
+.tiles .tile:hover::before{transform:scale(1.05)}
+.tiles .tile i{display:none}
+.tiles .tile b{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+</style>
 </head>
 <body>
 
@@ -217,6 +318,22 @@ html{scroll-behavior:smooth}
     <span class="hx-scroll" aria-hidden="true"></span>
 </section>
 
+<!-- CX GALLERY -->
+<section class="cx-gallery" aria-label="Outdoor">
+  <div class="cx-marquee">
+    <div class="cx-track" id="cxTrack">
+      <figure class="cx-card"><img src="images/gallery/camp.jpeg" alt="Dağ mənzərəsi qarşısında səhər qəhvəsi" decoding="async"><figcaption><strong data-az="Səhər qəhvəsi <span>dağların qoynunda</span>" data-en="Morning coffee <span>among the mountains</span>" data-ru="Утренний кофе <span>среди гор</span>">Səhər qəhvəsi <span>dağların qoynunda</span></strong></figcaption></figure>
+      <figure class="cx-card"><img src="images/gallery/camping.jpeg" alt="Göl kənarında çadır düşərgəsi" decoding="async"><figcaption><strong data-az="Gölün kənarında <span>axşam düşərgəsi</span>" data-en="Evening camp <span>by the lake</span>" data-ru="Вечерний лагерь <span>у озера</span>">Gölün kənarında <span>axşam düşərgəsi</span></strong></figcaption></figure>
+      <figure class="cx-card"><img src="images/gallery/hiking.jpeg" alt="Gün batarkən dağ cığırında yürüş" decoding="async"><figcaption><strong data-az="Gün batanda <span>zirvəyə doğru</span>" data-en="Toward the ridge <span>at sunset</span>" data-ru="К хребту <span>на закате</span>">Gün batanda <span>zirvəyə doğru</span></strong></figcaption></figure>
+      <figure class="cx-card"><img src="images/gallery/treking.jpeg" alt="Treking çubuqları ilə cığır" decoding="async"><figcaption><strong data-az="Hər cığır üçün <span>treking çubuqları</span>" data-en="Trekking poles <span>for every trail</span>" data-ru="Треккинговые палки <span>для любой тропы</span>">Hər cığır üçün <span>treking çubuqları</span></strong></figcaption></figure>
+      <figure class="cx-card"><img src="images/gallery/forests.jpeg" alt="Payız meşəsində yürüş" decoding="async"><figcaption><strong data-az="Payız meşəsində <span>unudulmaz yürüş</span>" data-en="A hike through <span>the autumn forest</span>" data-ru="Поход по <span>осеннему лесу</span>">Payız meşəsində <span>unudulmaz yürüş</span></strong></figcaption></figure>
+      <figure class="cx-card"><img src="images/gallery/snow.jpeg" alt="Qarlı dağ cığırı" decoding="async"><figcaption><strong data-az="Qarlı cığırda <span>ilk addımlar</span>" data-en="First steps <span>on a snowy trail</span>" data-ru="Первые шаги <span>по снежной тропе</span>">Qarlı cığırda <span>ilk addımlar</span></strong></figcaption></figure>
+      <figure class="cx-card"><img src="images/gallery/snowboard.jpeg" alt="Təzə qarda snoubord sürüşü" decoding="async"><figcaption><strong data-az="Təzə qarda <span>sürüş həyəcanı</span>" data-en="The thrill of <span>fresh powder</span>" data-ru="Азарт <span>свежего снега</span>">Təzə qarda <span>sürüş həyəcanı</span></strong></figcaption></figure>
+      <figure class="cx-card"><img src="images/gallery/balaklava.jpeg" alt="Qışda balaklava və isti geyim" decoding="async"><figcaption><strong data-az="Soyuqda üzünü <span>isti saxla</span>" data-en="Keep your face <span>warm in the cold</span>" data-ru="Защити лицо <span>от холода</span>">Soyuqda üzünü <span>isti saxla</span></strong></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- KATEQORİYALAR + YENİ MƏHSULLAR -->
 <section class="shop">
     <h2 data-az="Kateqoriyalar" data-en="Categories" data-ru="Категории">Kateqoriyalar</h2>
@@ -248,6 +365,7 @@ html{scroll-behavior:smooth}
 
     <a href="satis.html" class="more-btn" data-az="Bütün məhsullara bax →" data-en="View all products →" data-ru="Все товары →">Bütün məhsullara bax →</a>
     <a href="blog.html" class="blog-link" data-az="📰 Outdoor məsləhətləri üçün blogumuza baxın →" data-en="📰 Read our outdoor tips on the blog →" data-ru="📰 Советы по outdoor в нашем блоге →">📰 Outdoor məsləhətləri üçün blogumuza baxın →</a>
+
 </section>
 
 <!-- NECƏ İŞLƏYİR -->
@@ -360,6 +478,17 @@ html{scroll-behavior:smooth}
     document.documentElement.classList.add('hx-js');
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hx-on');io.unobserve(e.target)}})},{threshold:.08});
     document.querySelectorAll('.shop,.how-it-works').forEach(function(el){el.classList.add('hx-rv');io.observe(el)});
+})();
+</script>
+
+<script>
+/* CX: duplicate the photos so the loop never shows a gap */
+(function(){
+    var t=document.getElementById('cxTrack');
+    if(!t)return;
+    Array.prototype.slice.call(t.children).forEach(function(c){
+        var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');t.appendChild(k);
+    });
 })();
 </script>
 
