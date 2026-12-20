@@ -263,6 +263,51 @@ html{scroll-behavior:smooth}
 .tiles .tile i{display:none}
 .tiles .tile b{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
+/* ===== CX: BLOG CAROUSEL ===== */
+.shop{padding-bottom:clamp(40px,5vw,72px)}
+.cb-sec{position:relative;padding:clamp(8px,2vw,24px) max(20px,calc((100vw - 1200px)/2)) clamp(96px,11vw,144px);background:linear-gradient(180deg,#d6e3cc 0%,#c4d7b8 100%)}
+.cb-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px 28px;margin-bottom:34px}
+.cb-sec h2{font:800 clamp(30px,5vw,56px)/1 'Roboto Condensed','Segoe UI',sans-serif;letter-spacing:-.01em;color:#12301a;margin-bottom:10px}
+.cb-head p{font-size:clamp(15px,1.4vw,18px);color:#4d5f47;max-width:520px}
+.cb-actions{display:flex;align-items:center;gap:10px}
+.cb-arrow{width:46px;height:46px;border-radius:50%;border:none;background:#fff;color:#12301a;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 8px 20px -8px rgba(18,48,26,.5);transition:transform .3s,background .3s}
+.cb-arrow:hover{background:#f5a623;transform:scale(1.08)}
+.cb-all{display:inline-flex;align-items:center;gap:14px;margin-left:8px;padding:7px 7px 7px 24px;border-radius:999px;background:#f5a623;color:#1a3a0a;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 12px 26px -12px rgba(245,166,35,.9);transition:transform .3s}
+.cb-all i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#12301a;color:#fff;transition:transform .3s}
+.cb-all:hover{transform:translateY(-3px)}
+.cb-all:hover i{transform:translateX(4px)}
+
+.cb-row{display:flex;gap:22px;overflow-x:auto;padding:12px 6px 34px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#2d5a1b rgba(45,90,27,.15)}
+.cb-load{padding:40px;width:100%;text-align:center;color:#4d5f47}
+.cb-card{flex:none;width:clamp(260px,26vw,340px);display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;text-align:left;scroll-snap-align:start;box-shadow:0 2px 6px rgba(18,48,26,.06),0 22px 38px -26px rgba(18,48,26,.5);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.cb-card:hover{transform:translateY(-8px);box-shadow:0 2px 6px rgba(18,48,26,.08),0 36px 48px -26px rgba(18,48,26,.6)}
+.cb-img{position:relative;aspect-ratio:3/2;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#2d5a1b,#1a3a0a)}
+.cb-img::before{content:"📰";font-size:56px}
+.cb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cb-card:hover .cb-img img{transform:scale(1.07)}
+.cb-tag{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:999px;background:rgba(18,48,26,.8);color:#ffe2a0;font-size:12px;font-weight:700;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cb-info{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.cb-info h3{font:700 clamp(19px,1.7vw,22px)/1.25 'Roboto Condensed','Segoe UI',sans-serif;color:#12301a;margin-bottom:14px}
+.cb-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;font-size:12.5px;color:#6b7a66}
+.cb-more{align-self:flex-start;margin-top:16px;padding-bottom:3px;font-size:14px;font-weight:700;color:#2d5a1b;background:linear-gradient(#f5a623,#f5a623) 0 100%/40% 2px no-repeat;transition:background-size .4s}
+.cb-more::after{content:"→";display:inline-block;margin-left:6px;transition:transform .3s}
+.cb-card:hover .cb-more{background-size:100% 2px}
+.cb-card:hover .cb-more::after{transform:translateX(5px)}
+.cb-card:focus-visible{outline:3px solid #f5a623;outline-offset:4px}
+
+/* entrance (own tiny observer, see JS) */
+.cb-js .cb-sec:not(.cb-on) .cb-card{opacity:0}
+.cb-js .cb-sec.cb-on .cb-card{animation:cxRise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.cb-js .cb-on .cb-card:nth-child(2){animation-delay:.1s}
+.cb-js .cb-on .cb-card:nth-child(3){animation-delay:.2s}
+.cb-js .cb-on .cb-card:nth-child(4){animation-delay:.3s}
+
+@media(max-width:900px){.cb-arrow{display:none}}
+@media(max-width:768px){.cb-head{flex-direction:column;align-items:flex-start;gap:18px}.cb-all{margin-left:0}.cb-card{border-radius:18px}}
+
+
+
+
 </style>
 </head>
 <body>
@@ -368,7 +413,24 @@ html{scroll-behavior:smooth}
 
 </section>
 
+<!-- CX BLOG CAROUSEL -->
+<section class="cb-sec" id="cbSec">
+    <div class="cb-head">
+        <div>
+            <h2 data-az="📰 Blog" data-en="📰 Blog" data-ru="📰 Блог">📰 Blog</h2>
+            <p data-az="Outdoor dünyasından məlumatlar, tövsiyələr və təcrübələr" data-en="News, tips and experiences from the outdoor world" data-ru="Новости, советы и опыт из мира outdoor">Outdoor dünyasından məlumatlar, tövsiyələr və təcrübələr</p>
+        </div>
+        <div class="cb-actions">
+            <button class="cb-arrow" onclick="cbScroll(-1)" aria-label="‹">‹</button>
+            <button class="cb-arrow" onclick="cbScroll(1)" aria-label="›">›</button>
+            <a class="cb-all" href="blog.html"><span data-az="Bütün bloqlar" data-en="All blogs" data-ru="Все статьи">Bütün bloqlar</span><i aria-hidden="true">→</i></a>
+        </div>
+    </div>
+    <div class="cb-row" id="cbRow"><div class="cb-load">⏳ Yazılar yüklənir...</div></div>
+</section>
+
 <!-- NECƏ İŞLƏYİR -->
+ 
 <section class="how-it-works">
     <h2 data-az="Necə İşləyir?" data-en="How It Works?" data-ru="Как это работает?">Necə İşləyir?</h2>
     <div class="steps">
@@ -489,6 +551,46 @@ html{scroll-behavior:smooth}
     Array.prototype.slice.call(t.children).forEach(function(c){
         var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');t.appendChild(k);
     });
+})();
+</script>
+
+<script>
+/* CX: blog carousel. Reads the same Supabase "blogs" table as blog.html */
+function cbScroll(d){document.getElementById('cbRow').scrollBy({left:d*360,behavior:'smooth'});}
+(function(){
+    var sec=document.getElementById('cbSec'),row=document.getElementById('cbRow');
+    if(!sec||!row||typeof SB_URL==='undefined')return;   /* uses SB_URL, SB_KEY, esc() from your existing script */
+
+    if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        document.documentElement.classList.add('cb-js');
+        var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sec.classList.add('cb-on');io.unobserve(sec);}});},{threshold:.12});
+        io.observe(sec);
+    }
+
+    var MONTHS=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+    function cbHref(b){return b.slug?'/blog/'+encodeURIComponent(b.slug):'blog-post.html?id='+encodeURIComponent(b.id);}
+    function msg(t){row.innerHTML='<div class="cb-load">'+t+'</div>';}
+
+    fetch(SB_URL+'/rest/v1/blogs?select=id,slug,baslig,sekil,kateqoriya,created_at,oxuma_muddeti&order=created_at.desc&limit=10',{
+        headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}
+    })
+    .then(function(r){return r.json();})
+    .then(function(list){
+        if(!Array.isArray(list)||!list.length){msg('Hələ blog yazısı yoxdur.');return;}
+        row.innerHTML=list.map(function(b){
+            var dt=new Date(b.created_at);
+            var date=isNaN(dt.getTime())?'':dt.getDate()+' '+MONTHS[dt.getMonth()]+' '+dt.getFullYear();
+            var rt=String(b.oxuma_muddeti==null?'':b.oxuma_muddeti).trim();
+            rt=/^\d+$/.test(rt)?rt+' dəq oxu':rt;
+            return '<a class="cb-card" href="'+cbHref(b)+'">'+
+                '<div class="cb-img">'+(b.sekil?'<img src="'+esc(b.sekil)+'" alt="'+esc(b.baslig)+'" loading="lazy" decoding="async" onerror="this.remove()">':'')+
+                (b.kateqoriya?'<span class="cb-tag">'+esc(b.kateqoriya)+'</span>':'')+'</div>'+
+                '<div class="cb-info"><h3>'+esc(b.baslig)+'</h3>'+
+                '<div class="cb-meta"><span>📅 '+date+'</span><span>⏱️ '+esc(rt)+'</span></div>'+
+                '<span class="cb-more">Davam et</span></div></a>';
+        }).join('');
+    })
+    .catch(function(){msg('Yazılar yüklənmədi. Səhifəni yeniləyin.');});
 })();
 </script>
 
