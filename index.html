@@ -9,6 +9,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <title>CampTrade Outdoor ləvazimatlarının satışı və icarəsi</title>
     <meta name="description" content="Camp, hiking və outdoor avadanlıqları">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { max-width: 100%; overflow-x: clip; }
@@ -118,6 +121,47 @@
             .steps { grid-template-columns: 1fr; }
             .hero h1 { font-size: 22px; }
         }
+
+        /* ===== HX HERO ===== */
+html{scroll-behavior:smooth}
+.hx-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:calc(100vh - 92px);min-height:calc(100svh - 92px);padding:70px 7vw 170px;color:#fff;background:radial-gradient(55% 50% at 80% 62%,rgba(255,184,77,.55),transparent 70%),linear-gradient(180deg,#1b3a5c 0%,#4f7396 40%,#e8a458 74%,#1a3a0a 100%)}
+.hx-layer{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.hx-photo{background:url('images/hero.jpg') center/cover no-repeat;animation:hxZoom 28s ease-in-out infinite alternate}
+.hx-shade{background:linear-gradient(90deg,rgba(6,18,6,.82) 0%,rgba(6,18,6,.45) 48%,rgba(6,18,6,0) 80%),linear-gradient(0deg,rgba(6,18,6,.55) 0%,rgba(6,18,6,0) 45%)}
+.hx-content{position:relative;z-index:2;max-width:760px}
+.hx-hero h1{font-family:'Roboto Condensed','Segoe UI',sans-serif;font-size:clamp(46px,8.2vw,108px);line-height:.98;font-weight:800;letter-spacing:-.01em;margin-bottom:26px;text-shadow:0 6px 40px rgba(0,0,0,.4)}
+.hx-hero h1 span{background:linear-gradient(90deg,#ffe2a0,#f5a623);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 18px rgba(0,0,0,.35));-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hx-hero p{font-size:clamp(16px,1.5vw,20px);line-height:1.65;max-width:520px;margin-bottom:36px;color:rgba(255,255,255,.9)}
+.hx-btns{display:flex;flex-wrap:wrap;gap:14px}
+.hx-btn{display:inline-flex;align-items:center;gap:14px;padding:9px 9px 9px 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;color:#fff;transition:transform .25s,box-shadow .25s}
+.hx-btn i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:transform .25s}
+.hx-btn--primary{background:#f5a623;color:#1a3a0a;box-shadow:0 10px 30px rgba(245,166,35,.35)}
+.hx-btn--primary i{background:#1a3a0a;color:#fff}
+.hx-btn--ghost{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hx-btn--ghost i{background:rgba(255,255,255,.22)}
+.hx-btn:hover{transform:translateY(-3px)}
+.hx-btn:hover i{transform:translateX(4px)}
+.hx-btn:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
+.hx-in{opacity:0;transform:translateY(24px);animation:hxUp .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hx-content>:nth-child(2){animation-delay:.15s}
+.hx-content>:nth-child(3){animation-delay:.3s}
+.hx-scroll{position:absolute;left:50%;bottom:110px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.75);border-radius:14px;z-index:2}
+.hx-scroll::after{content:'';position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:hxWheel 1.8s infinite}
+.hx-hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(245,245,245,0),#f5f5f5)}
+@keyframes hxUp{to{opacity:1;transform:none}}
+@keyframes hxZoom{to{transform:scale(1.08)}}
+@keyframes hxWheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+.hx-js .hx-rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.hx-js .hx-rv.hx-on{opacity:1;transform:none}
+@media(max-width:768px){
+ .hx-hero{min-height:calc(100svh - 135px);padding:56px 20px 160px}
+ .hx-shade{background:linear-gradient(0deg,rgba(6,18,6,.88) 0%,rgba(6,18,6,.45) 65%,rgba(6,18,6,.5) 100%)}
+ .hx-btns{flex-direction:column;align-items:flex-start}
+ .hx-btn{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hx-in{opacity:1;transform:none;animation:none}.hx-photo,.hx-scroll::after{animation:none}}
+
+
     </style>
 </head>
 <body>
@@ -142,32 +186,35 @@
 </header>
 
 <!-- HERO -->
-<section class="hero">
-    <svg class="hero-bg" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="-50,500 150,200 300,350 500,100 700,300 900,50 1100,280 1300,130 1490,220 1490,500" fill="white"/>
-        <polygon points="-50,500 100,320 250,420 450,220 600,380 800,180 1000,360 1200,200 1440,310 1440,500" fill="white" opacity="0.4"/>
-        <polygon points="480,100 500,60 520,100" fill="white" opacity="0.9"/>
-        <polygon points="880,50 900,10 920,50" fill="white" opacity="0.9"/>
-        <polygon points="140,200 160,165 180,200" fill="white" opacity="0.7"/>
-        <polygon points="1280,130 1300,95 1320,130" fill="white" opacity="0.7"/>
+<section class="hx-hero">
+    <svg class="hx-layer hx-scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><pattern id="hxT" width="64" height="120" patternUnits="userSpaceOnUse"><path d="M32 0 L58 92 H6Z" fill="#12301a"/></pattern></defs>
+        <path d="M0 560 L200 380 L330 470 L620 210 L820 420 L1010 290 L1240 450 L1440 360 V800 H0Z" fill="#6b83a3" opacity=".65"/>
+        <path d="M620 210 L575 292 L610 276 L640 306 L668 272 L702 290Z M1010 290 L975 345 L1000 335 L1020 352 L1042 330 L1060 345Z" fill="#fff" opacity=".85"/>
+        <path d="M0 650 L170 510 L330 590 L560 430 L780 580 L980 460 L1200 600 L1440 510 V800 H0Z" fill="#35514f"/>
+        <rect y="600" width="1440" height="120" fill="url(#hxT)"/>
+        <rect y="690" width="1440" height="110" fill="#12301a"/>
     </svg>
+    <div class="hx-layer hx-photo"></div>
+    <div class="hx-layer hx-shade"></div>
 
-    <div class="hero-content">
-        <h1 data-az="Outdoor Avadanlıqlarının <span>satışı və kirayəsi</span>"
+    <div class="hx-content">
+        <h1 class="hx-in" data-az="Outdoor Avadanlıqlarının <span>satışı və kirayəsi</span>"
             data-en="Outdoor Equipment <span>Sales and Rentals</span>"
             data-ru="Продажа и аренда <span>outdoor-оборудования</span>">
             Outdoor Avadanlıqlarının <span>satışı və kirayəsi</span>
         </h1>
-        <p data-az="Keyfiyyətli outdoor avadanlıqları, sərfəli seçimlər və kirayə imkanları — hamısı bir yerdə!"
+        <p class="hx-in" data-az="Keyfiyyətli outdoor avadanlıqları, sərfəli seçimlər və kirayə imkanları — hamısı bir yerdə!"
            data-en="Quality outdoor equipment, affordable options, and rental opportunities — all in one place!"
            data-ru="Качественное outdoor-оборудование, доступные цены и возможности аренды — всё в одном месте!">
             Keyfiyyətli outdoor avadanlıqları, sərfəli seçimlər və kirayə imkanları — hamısı bir yerdə!
         </p>
-        <div class="hero-buttons">
-            <a href="satis.html" class="btn btn-orange" data-az="Satış məhsulları" data-en="Products for Sale" data-ru="Товары на продажу">Satış məhsulları</a>
-            <a href="kiraye.html" class="btn btn-outline" data-az="Kirayə məhsulları" data-en="Rental Products" data-ru="Товары в аренду">Kirayə məhsulları</a>
+        <div class="hx-btns hx-in">
+            <a href="satis.html" class="hx-btn hx-btn--primary"><span data-az="Satış məhsulları" data-en="Products for Sale" data-ru="Товары на продажу">Satış məhsulları</span><i aria-hidden="true">→</i></a>
+            <a href="kiraye.html" class="hx-btn hx-btn--ghost"><span data-az="Kirayə məhsulları" data-en="Rental Products" data-ru="Товары в аренду">Kirayə məhsulları</span><i aria-hidden="true">→</i></a>
         </div>
     </div>
+    <span class="hx-scroll" aria-hidden="true"></span>
 </section>
 
 <!-- KATEQORİYALAR + YENİ MƏHSULLAR -->
@@ -306,5 +353,15 @@
         document.getElementById('freshRow').innerHTML = '<div class="fresh-load">Məhsullar yüklənmədi</div>';
     });
 </script>
+
+<script>
+(function(){
+    if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    document.documentElement.classList.add('hx-js');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hx-on');io.unobserve(e.target)}})},{threshold:.08});
+    document.querySelectorAll('.shop,.how-it-works').forEach(function(el){el.classList.add('hx-rv');io.observe(el)});
+})();
+</script>
+
 </body>
 </html>
